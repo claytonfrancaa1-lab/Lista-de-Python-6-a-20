@@ -1,0 +1,768 @@
+Exercício 6:
+
+lista_compras = []
+
+while True:
+    print("\n----- Menu Lista de Compras ------")
+    print("1. Adicionar item")
+    print("2. Remover item")
+    print("3. Visualizar lista")
+    print("4. Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == '1':
+        item = input("Digite o item a adicionar: ")
+        lista_compras.append(item)
+        print(f"'{item}' adicionado à lista.")
+
+    elif opcao == '2':
+        item = input("Digite o item a remover: ")
+        if item in lista_compras:          
+            lista_compras.remove(item)
+            print(f"'{item}' removido da lista.")
+        else:
+            print(f"'{item}' não encontrado na lista.")
+
+    elif opcao == '3':
+        if lista_compras:                  
+            print("\n--- Sua Lista de Compras ---")
+            for i, item in enumerate(lista_compras):
+                print(f"{i+1}. {item}")   
+        else:
+            print("Sua lista de compras está vazia.")
+
+    elif opcao == '4':
+        print("Saindo do programa.")       
+        break
+
+    else:
+        print("Opção inválida. Tente novamente.")
+
+Exercício 7:
+
+def contador_vogais(texto):
+    vogais = "aeiouAEIOU"
+    contador = 0
+    for letra in texto:
+        if letra in vogais:
+            contador += 1
+    return contador              
+
+frase = input("Digite uma frase: ")          
+num_vogais = contador_vogais(frase)          
+print(f"A frase possui {num_vogais} vogais.")
+
+Exercício 8:
+
+contatos = {}
+
+def adicionar_contato(nome, telefone, email):
+    contatos[nome] = {"telefone": telefone, "email": email}
+    print(f"Contato {nome} adicionado.")
+
+def buscar_contato(nome):
+    if nome in contatos:
+        print(f"Nome: {nome}")
+        print(f"Telefone: {contatos[nome]['telefone']}")
+        print(f"Email: {contatos[nome]['email']}")
+    else:
+        print(f"Contato {nome} não encontrado.")
+
+def listar_contatos():
+    if contatos:
+        print("\n--- Lista de Contatos ---")
+        for nome, dados in contatos.items():
+            print(f"Nome: {nome}, Telefone: {dados['telefone']}, Email: {dados['email']}")
+    else:
+        print("Nenhum contato cadastrado.")
+
+Exercício 9:
+
+def fatorial(n):
+
+ if n == 0 or n == 1:
+    return 1
+ else:
+    return n * fatorial (n-1)
+
+numero = int(input(" Digite o número inteiro positivo para calcular o fatorial:"))
+if numero < 0:
+    print("Fatorial não é definido para números negativos.")
+else:
+    print(f"O fatorial de {numero} é {fatorial(numero)}.")
+
+Exercício 10:
+
+def celsius_para_fahrenheit(celsius):
+
+    return (celsius * 9/5) + 32
+
+def fahrenheit_para_celsius(fahrenheit):
+
+    return (fahrenheit - 32) * 5/9
+
+print("\n--- Conversor de Temperatura ---")
+print("1. Celsius para Fahrenheit")
+print("2. Fahrenheit para Celsius")
+opcao = input("Escolha a conversão (1 ou 2):")
+
+
+if opcao == '1':
+    temp_c = float (input("Digite a temperatura em Celsius:"))
+    temp_f = celsius_para_fahrenheit(temp_c)
+    print(f"{temp_c}°C é igual a {temp_f}°F.")
+
+elif opcao == '2':
+    temp_f = float(input("Digite a temperatura em Fahrenheit:"))
+    temp_c = fahrenheit_para_celsius(temp_f)
+    print(f"{temp_f}°F é igual a {temp_c}°C.")
+
+
+else:
+
+    print("Opção inválida.")
+
+Exercício 11:
+
+def ler_arquivo(nome_arquivo):
+    
+    try:
+        with open(nome_arquivo,'r', encoding='utf-8')as arquivo:
+            conteudo = arquivo.read()
+            print("\n --- Conteúdo do Arquivo ---")
+            print(conteudo)
+    except FileNotFoundError:
+        print(f"Erro: O arquivo '{nome_arquivo}' não foi encontrado.")
+    except Exception as e:
+        print(f"Ocorreu um erro ao ler o arquivo:{e}")
+        
+
+
+
+
+nome_arquivo = input ("Digite o nome do arquivo de texto (ex: exemplo.txt):")
+
+ler_arquivo(nome_arquivo)
+
+Exercício 12:
+
+import random
+
+import string
+
+def gerar_senha(tamanho,incluir_maiusculas=True,incluir_minusculas=True,incluir_numeros=True,incluir_especiais=True):
+    caracteres = ''
+    if incluir_maiusculas: caracteres += string.ascii_uppercase
+    if incluir_minusculas: caracteres += string.ascii_lowercase
+    if incluir_numeros: caracteres += string.digits
+    if incluir_especiais: caracteres += string.punctuation
+
+
+    if not caracteres:
+        return "Erro: Nenhuma opção de caractere selecionada."
+
+    senha = ''.join(random.choice(caracteres) for i in range(tamanho))
+    return senha
+
+
+tam = int(input("Tamanho da senha:"))
+mai = input("Incluir maiúsculas? (s/n):").lower() == 's'
+min = input("Incluir minúsculas? (s/n):").lower() == 's'
+num = input("Incluir números? (s/n):").lower() == 's'
+esp = input("Incluir especiais? (s/n):").lower() == 's'
+
+senha_gerada = gerar_senha(tam,mai,min,num,esp)
+
+print(f"Senha gerada: {senha_gerada}")
+
+Exercício: 13:
+
+import datetime
+
+def registrar_log(mensagem, tipo='INFO', nome_arquivo='app.log'):
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    linha_log = f"[{timestamp}] [{tipo}] {mensagem}\n"
+    with open(nome_arquivo, 'a', encoding='utf-8') as f:
+        f.write(linha_log)
+
+
+registrar_log("Aplicação iniciada.", "INFO")
+registrar_log("Variável 'x' não definida.", "WARNING")  
+registrar_log("Falha na conexão com o banco de dados.", "ERROR")
+
+print("Logs registrados em 'app.log'.")
+
+Exercício 14:
+
+def validar_cpf(cpf):
+
+    cpf = ''.join(filter(str.isdigit,cpf))
+
+    if len(cpf) != 11 or len(set(cpf)) == 1:
+        return False
+    
+
+    soma = 0
+    for i in range(9):
+        soma += int(cpf[i]) * (10-i)
+    resto = soma % 11
+    digito1 = 0 if resto <2 else 11 - resto
+
+
+    if digito1 != int(cpf[9]):
+        return False
+    
+
+    soma = 0
+    for i in range (10):
+        soma +=int(cpf[i]) * (11- i)
+    resto = soma % 11
+    digito2 = 0 if resto < 2 else 11 - resto
+
+
+    if digito2 != int (cpf[10]):
+        return False
+    
+    return True
+
+
+cpf_teste = input("Digite um CPF para validar:")
+if validar_cpf(cpf_teste):
+    print(f"O CPF {cpf_teste} é VÁLIDO.")
+
+else:
+
+    print(f" O CPF {cpf_teste} é INVÁLIDO.")
+
+Exercício 15:
+
+import csv
+
+def analisar_vendas(nome_arquivo):
+    total_vendas = 0
+    produtos_vendidos = {}
+
+
+    try:
+      with open(nome_arquivo,'r',encoding= 'utf-8') as arquivo_csv:
+         leitor = csv.DictReader(arquivo_csv)
+         for linha in leitor:
+            produto = linha['produto']
+            quantidade = int(linha['quantidade'])
+            preco = float(linha['preco'])
+
+
+            total_vendas += quantidade * preco
+            produtos_vendidos[produto] = produtos_vendidos.get(produto,0) + quantidade
+
+
+      if produtos_vendidos:
+         produto_mais_vendido = max(produtos_vendidos,key=produtos_vendidos.get)
+         print(f"\n --- Análise de Vendas ---")
+         print(f"Total de Vendas: R$ {total_vendas:.2f}")
+         print(f"Produto mais vendido: {produto_mais_vendido}({produtos_vendidos[produto_mais_vendido]} unidades)")
+
+      else:
+         print("Nenhum dado de vendas encontrado.")
+
+    except FileNotFoundError:
+       print(f"Erro: O arquivo '{nome_arquivo}' não foi encontrado.")
+    except KeyError as e:
+       print(f"Erro: Coluna '{e}' não encontrada no arquivo CSV. Verifique o cabeçalho.")
+    except ValueError as e:
+       print(f"Erro de conversão de dados:{e}. Verifique os valores numéricos no CSV.")
+    except Exception as e:
+       print(f"Ocorreu um erro inesperado: {e}")
+
+
+
+
+
+
+analisar_vendas('vendas.csv')
+
+
+Exercício 16:
+
+import pandas as pd
+
+
+try:
+  df = pd.read_csv('dados_cliente.csv')
+
+  print("\n --- Análise de Dados de Clientes ---")
+  print("dataFrame Original:")
+  print(df)
+
+
+  media_idade = df['Idade'].mean()
+  media_renda = df['Renda'].mean()
+  print(f"\nMédia de Idade: {media_idade:.2f} anos")
+  print(f"Média de Renda: R$ {media_renda:.2f}")
+
+
+  cidade_mais_clientes = df['Cidade'].value_counts().idxmax()
+  print(f"\nCidade com o maior número de clientes: {cidade_mais_clientes}")
+
+
+  renda_minima = float(input("\nDigite a renda mínima para filtrar clientes: R$"))
+  clientes_alta_renda = df[df['Renda'] > renda_minima]
+  print(f"\nClientes com renda acima de R$ {renda_minima:.2f}:")
+  print(clientes_alta_renda)
+
+
+except FileNotFoundError:
+  print("Erro: o arquivo ´dados_clientes.csv' não foi encontrado.")
+except KeyError as e:
+  print(f"Erro: Coluna ´{e}' não encontrada no arquivo CSV. Verifique o cabeçalho.")
+except Exception as e:
+  print(f"Ocorreu um erro inesperado: {e}")
+
+Exercício 17:
+
+class ContaBancaria:
+    """Representa uma conta individual de um cliente."""
+
+    def __init__(self, numero_conta, titular, saldo_inicial=0):
+        self.numero_conta = numero_conta   # identificador único da conta
+        self.titular = titular             # nome do dono da conta
+        self.saldo = saldo_inicial         # saldo começa em 0 por padrão
+
+    def depositar(self, valor):
+        if valor > 0:
+            self.saldo += valor
+            print(f"Depósito de R$ {valor:.2f} realizado. Saldo: R$ {self.saldo:.2f}")
+        else:
+            print("Valor inválido para depósito.")
+
+    def sacar(self, valor):
+        if valor <= 0:
+            print("Valor inválido para saque.")
+        elif valor > self.saldo:
+            print(f"Saldo insuficiente. Saldo atual: R$ {self.saldo:.2f}")
+        else:
+            self.saldo -= valor
+            print(f"Saque de R$ {valor:.2f} realizado. Saldo: R$ {self.saldo:.2f}")
+
+    def verificar_saldo(self):
+        print(f"Conta {self.numero_conta} | Titular: {self.titular} | Saldo: R$ {self.saldo:.2f}")
+
+
+# ============================================================
+# CLASSE Cliente
+# ============================================================
+class Cliente:
+    """Representa um cliente do banco, que pode ter várias contas."""
+
+    def __init__(self, nome, cpf):
+        self.nome = nome
+        self.cpf = cpf
+        self.contas = []                   # lista de ContaBancaria do cliente
+
+    def adicionar_conta(self, conta):
+        self.contas.append(conta)
+        print(f"Conta {conta.numero_conta} adicionada para {self.nome}.")
+
+    def listar_contas(self):
+        if self.contas:
+            print(f"\nContas de {self.nome}:")
+            for conta in self.contas:
+                conta.verificar_saldo()
+        else:
+            print(f"{self.nome} não possui contas cadastradas.")
+
+
+# ============================================================
+# CLASSE Banco
+# ============================================================
+class Banco:
+    """Gerencia todos os clientes e contas do banco."""
+
+    def __init__(self, nome):
+        self.nome = nome
+        self.clientes = []                 # lista de todos os clientes
+
+    def adicionar_cliente(self, cliente):
+        self.clientes.append(cliente)
+        print(f"Cliente {cliente.nome} cadastrado no {self.nome}.")
+
+    def buscar_cliente(self, cpf):
+        for cliente in self.clientes:
+            if cliente.cpf == cpf:
+                return cliente
+        print(f"Cliente com CPF {cpf} não encontrado.")
+        return None
+
+    def listar_clientes(self):
+        if self.clientes:
+            print(f"\n--- Clientes do {self.nome} ---")
+            for cliente in self.clientes:
+                print(f"  {cliente.nome} | CPF: {cliente.cpf} | Contas: {len(cliente.contas)}")
+        else:
+            print("Nenhum cliente cadastrado.")
+
+
+# ============================================================
+# PROGRAMA PRINCIPAL — testando tudo
+# ============================================================
+banco = Banco("Banco Python")
+
+# Criando clientes
+ana   = Cliente("Ana Silva", "111.111.111-11")
+joao  = Cliente("João Souza", "222.222.222-22")
+
+# Cadastrando no banco
+banco.adicionar_cliente(ana)
+banco.adicionar_cliente(joao)
+
+# Criando contas e vinculando aos clientes
+conta1 = ContaBancaria("0001", ana.nome, saldo_inicial=500)
+conta2 = ContaBancaria("0002", joao.nome)
+
+ana.adicionar_conta(conta1)
+joao.adicionar_conta(conta2)
+
+# Operações bancárias
+conta1.depositar(200)
+conta1.sacar(100)
+conta1.verificar_saldo()
+
+conta2.depositar(1000)
+conta2.sacar(5000)    # vai falhar — saldo insuficiente
+
+# Busca por CPF e listagem
+cliente_encontrado = banco.buscar_cliente("111.111.111-11")
+if cliente_encontrado:
+    cliente_encontrado.listar_contas()
+
+banco.listar_clientes()
+
+Exercício 18:
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# ============================================================
+# DADOS DO EXERCÍCIO 16
+# ============================================================
+dados = {
+    'Nome':   ['Ana', 'Bruno', 'Carlos', 'Daniela', 'Eduardo'],
+    'Idade':  [28, 35, 22, 40, 30],
+    'Cidade': ['São Paulo', 'Rio de Janeiro', 'São Paulo',
+               'Belo Horizonte', 'Rio de Janeiro'],
+    'Renda':  [5000.00, 7500.00, 3000.00, 9000.00, 6000.00]
+}
+df = pd.DataFrame(dados)
+
+
+# ============================================================
+# GRÁFICO 1 — Clientes por cidade (gráfico de barras)
+# ============================================================
+contagem_cidades = df['Cidade'].value_counts()   # conta clientes por cidade
+
+plt.figure(figsize=(8, 5))                        # tamanho da figura em polegadas
+plt.bar(
+    contagem_cidades.index,                       # eixo X: nomes das cidades
+    contagem_cidades.values,                      # eixo Y: quantidade de clientes
+    color=['#1D9E75', '#7F77DD', '#D85A30'],      # cores personalizadas
+    edgecolor='#333333',                          # borda das barras
+    width=0.5                                     # largura das barras
+)
+
+plt.title('Distribuição de clientes por cidade', fontsize=14, pad=12)
+plt.xlabel('Cidade', fontsize=12)
+plt.ylabel('Número de clientes', fontsize=12)
+plt.yticks([0, 1, 2])                             # eixo Y só mostra inteiros
+plt.tight_layout()                                # ajusta margens automaticamente
+plt.savefig('clientes_por_cidade.png', dpi=150)   # salva como imagem
+plt.show()                                        # exibe na tela
+
+
+# ============================================================
+# GRÁFICO 2 — Distribuição de idades (histograma)
+# ============================================================
+plt.figure(figsize=(8, 5))
+plt.hist(
+    df['Idade'],              # coluna de dados
+    bins=5,                   # número de faixas do histograma
+    color='#7F77DD',          # cor das barras
+    edgecolor='#534AB7',      # borda das barras
+    rwidth=0.8                # espaçamento entre barras (80% da largura)
+)
+
+plt.title('Distribuição de idades dos clientes', fontsize=14, pad=12)
+plt.xlabel('Idade', fontsize=12)
+plt.ylabel('Frequência', fontsize=12)
+plt.tight_layout()
+plt.savefig('distribuicao_idades.png', dpi=150)
+plt.show()
+
+Exercício 19:
+
+import requests
+from bs4 import BeautifulSoup
+
+def extrair_titulos_noticias(url, nome_arquivo='noticias.txt'):
+    try:
+        response = requests.get(url)
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, 'html.parser')  # ✅ html.parser
+
+        titulos = soup.find_all('h2')
+
+        with open(nome_arquivo, 'w', encoding='utf-8') as f:
+            for titulo in titulos:
+                texto_titulo = titulo.get_text(strip=True)
+                if texto_titulo:
+                    f.write(texto_titulo + '\n')
+
+        print(f"Títulos extraídos e salvos em '{nome_arquivo}'.")
+
+    except requests.exceptions.RequestException as e:   # ✅ dentro da função
+        print(f"Erro de conexão ou HTTP: {e}")
+    except Exception as e:                              # ✅ dentro da função
+        print(f"Ocorreu um erro: {e}")
+
+
+print("Substitua a URL abaixo por um site de notícias real para testar.")
+extrair_titulos_noticias("https://g1.globo.com")
+
+Exercício 20:
+
+import random
+
+# ============================================================
+# CLASSE Palavra
+# ============================================================
+class Palavra:
+    """Responsável pela palavra secreta e validação das letras."""
+
+    def __init__(self, palavra_secreta):
+        self.palavra_secreta = palavra_secreta.upper()  # converte para maiúsculo
+        self.letras_corretas = set()   # letras certas já tentadas
+        self.letras_erradas  = set()   # letras erradas já tentadas
+
+    def adivinhar_letra(self, letra):
+        """Retorna True se a letra está na palavra, False caso contrário."""
+        letra = letra.upper()
+        if letra in self.palavra_secreta:
+            self.letras_corretas.add(letra)
+            return True
+        else:
+            self.letras_erradas.add(letra)
+            return False
+
+    def exibir_estado(self):
+        """Exibe a palavra com _ nos lugares ainda não descobertos."""
+        return ' '.join(
+            letra if letra in self.letras_corretas else '_'
+            for letra in self.palavra_secreta
+        )
+
+    def palavra_completa(self):
+        """Retorna True se todas as letras foram descobertas."""
+        return all(letra in self.letras_corretas for letra in self.palavra_secreta)
+
+    def exibir_erros(self):
+        """Retorna as letras erradas já tentadas."""
+        return ', '.join(sorted(self.letras_erradas)) if self.letras_erradas else 'Nenhuma'
+
+
+# ============================================================
+# CLASSE Jogador
+# ============================================================
+class Jogador:
+    """Representa o jogador, suas tentativas e pontuação."""
+
+    MAX_TENTATIVAS = 6   # número máximo de erros permitidos
+
+    def __init__(self, nome):
+        self.nome = nome
+        self.tentativas_restantes = self.MAX_TENTATIVAS
+        self.pontuacao = 0
+
+    def fazer_chute(self):
+        """Pede uma letra ao jogador e valida a entrada."""
+        while True:
+            letra = input(f"\n{self.nome}, digite uma letra: ").strip()
+            if len(letra) == 1 and letra.isalpha():
+                return letra.upper()
+            print("Entrada inválida. Digite apenas uma letra.")
+
+    def errou(self):
+        """Desconta uma tentativa ao errar."""
+        self.tentativas_restantes -= 1
+
+    def adicionar_ponto(self):
+        """Adiciona 10 pontos ao acertar uma letra."""
+        self.pontuacao += 10
+
+
+# ============================================================
+# CLASSE Jogo
+# ============================================================
+class Jogo:
+    """Orquestra o fluxo completo do jogo da forca."""
+
+    LISTA_PALAVRAS = [
+        'PYTHON', 'PROGRAMACAO', 'COMPUTADOR', 'TECLADO',
+        'ALGORITMO', 'VARIAVEL', 'FUNCAO', 'CLASSE',
+        'OBJETO', 'HERANCA', 'TERMINAL', 'BIBLIOTECA'
+    ]
+
+    # Desenho da forca por número de erros (0 a 6)
+    FORCA = [
+        """
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+      |
+      |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+  |   |
+      |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+ /|   |
+      |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+ /|\\ |
+      |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+ /|\\ |
+ /    |
+      |
+=========""",
+        """
+  +---+
+  |   |
+  O   |
+ /|\\ |
+ / \\ |
+      |
+========="""
+    ]
+
+    def __init__(self):
+        nome = input("Digite seu nome: ").strip()
+        self.jogador = Jogador(nome)
+        palavra_escolhida = random.choice(self.LISTA_PALAVRAS)
+        self.palavra = Palavra(palavra_escolhida)
+
+    def exibir_forca(self):
+        """Exibe o desenho da forca de acordo com os erros cometidos."""
+        erros = self.jogador.MAX_TENTATIVAS - self.jogador.tentativas_restantes
+        print(self.FORCA[erros])
+
+    def exibir_status(self):
+        """Exibe o estado atual da partida."""
+        self.exibir_forca()
+        print(f"Palavra:            {self.palavra.exibir_estado()}")
+        print(f"Letras erradas:     {self.palavra.exibir_erros()}")
+        print(f"Tentativas restantes: {self.jogador.tentativas_restantes}")
+        print(f"Pontuação:          {self.jogador.pontuacao}")
+
+    def processar_rodada(self):
+        """Processa uma rodada: recebe letra e atualiza o estado."""
+        letra = self.jogador.fazer_chute()
+
+        # Verifica se a letra já foi tentada
+        todas_tentadas = self.palavra.letras_corretas | self.palavra.letras_erradas
+        if letra in todas_tentadas:
+            print(f"Você já tentou a letra '{letra}'. Tente outra.")
+            return
+
+        # Verifica se acertou ou errou
+        if self.palavra.adivinhar_letra(letra):
+            print(f"✓ A letra '{letra}' está na palavra!")
+            self.jogador.adicionar_ponto()
+        else:
+            print(f"✗ A letra '{letra}' não está na palavra.")
+            self.jogador.errou()
+
+    def verificar_fim(self):
+        """Retorna True se o jogo terminou (vitória ou derrota)."""
+        if self.palavra.palavra_completa():
+            self.exibir_forca()
+            print(f"\nParabéns, {self.jogador.nome}! Você venceu!")
+            print(f"A palavra era: {self.palavra.palavra_secreta}")
+            print(f"Pontuação final: {self.jogador.pontuacao} pontos")
+            return True
+
+        if self.jogador.tentativas_restantes == 0:
+            self.exibir_forca()
+            print(f"\nGame over, {self.jogador.nome}! Você perdeu.")
+            print(f"A palavra era: {self.palavra.palavra_secreta}")
+            print(f"Pontuação final: {self.jogador.pontuacao} pontos")
+            return True
+
+        return False
+
+    def iniciar(self):
+        """Inicia e controla o loop principal do jogo."""
+        print("\n============================")
+        print("   BEM-VINDO À FORCA POO!  ")
+        print("============================")
+
+        while True:
+            self.exibir_status()
+            self.processar_rodada()
+
+            if self.verificar_fim():
+                break
+
+        jogar_novamente = input("\nDeseja jogar novamente? (s/n): ").strip().lower()
+        if jogar_novamente == 's':
+            Jogo().iniciar()   # cria uma nova partida do zero
+        else:
+            print(f"\nObrigado por jogar, {self.jogador.nome}!")
+
+
+# ============================================================
+# INÍCIO DO PROGRAMA
+# ============================================================
+if __name__ == '__main__':
+    Jogo().iniciar()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
